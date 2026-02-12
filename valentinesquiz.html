@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Love Quiz ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff4e8a,#ff9ecb);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  color:white;
+}
+
+.box{
+  background:rgba(0,0,0,0.25);
+  padding:20px;
+  border-radius:15px;
+  width:90%;
+  max-width:450px;
+}
+
+button{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.next{
+  background:#2196f3;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2 id="question">Loading...</h2>
+  <div id="answers"></div>
+  <h3 id="result"></h3>
+</div>
+
+<script>
+const quiz = [
+
+{
+q:"What nickname do I call you the most?",
+a:["My Kitty","Mrs. Tiny","Drama Queen","My future wife"],
+c:1
+},
+
+{
+q:"What do I enjoy most?",
+a:["Being Dramatic","Being a Baby","Annoying You","Staying up"],
+c:2
+},
+
+{
+q:"What's the one thing you always do that makes me sort of mad?",
+a:["Eating too much ice cream","Not having proper food","Not sleeping on time","Testing my patience"],
+c:0
+},
+
+{
+q:"A bad habit of mine?",
+a:["Not being careful","Playing football in the house","Not sleeping on time","Staying in bed for too long in the morning"],
+c:2
+},
+
+{
+q:"What do I love the most?",
+a:["You","A","B","Football 🤡"],
+c:3
+}
+
+];
+
+let current = 0;
+
+function loadQuestion(){
+  document.getElementById("result").innerText="";
+  const q = quiz[current];
+  document.getElementById("question").innerText = q.q;
+
+  const ans = document.getElementById("answers");
+  ans.innerHTML="";
+
+  q.a.forEach((text,i)=>{
+    const btn=document.createElement("button");
+    btn.innerText=text;
+    btn.onclick=()=>checkAnswer(i);
+    ans.appendChild(btn);
+  });
+}
+
+function checkAnswer(i){
+  const result = document.getElementById("result");
+
+  if(i===quiz[current].c){
+    result.innerText="Correct ❤️ I trained you well 😌";
+  }else{
+    result.innerText="Wrong 🤡 but you’re still my favorite person";
+  }
+
+  const next=document.createElement("button");
+  next.innerText="Next ❤️";
+  next.className="next";
+  next.onclick=()=>{
+    current++;
+    if(current<quiz.length){
+      loadQuestion();
+    }else{
+      document.querySelector(".box").innerHTML =
+      "<h2>Happy Valentine’s Day ❤️</h2><p>People think I love football the most…<br>but the truth is,<br><b>I love you more. Always.</b></p>";
+    }
+  };
+
+  document.getElementById("answers").appendChild(next);
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
